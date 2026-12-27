@@ -1,36 +1,45 @@
 class Solution {
-  public:
+public:
     bool pythagoreanTriplet(vector<int>& arr) {
-        // code here solution for this which i can test
-        // Compute squares of all elements to handle negative numbers and avoid overflow
-        int n = arr.size();
-        if (n < 3) return false; // need at least three numbers
-        
-        vector<long long> sq(n);
-        for (int i = 0; i < n; ++i) {
-            long long val = arr[i];
-            sq[i] = val * val; // store square using 64‑bit integer
+        const int MAXV = 1000;
+        int freq[MAXV + 1] = {0};
+        for (int x : arr) {
+            if (x <= MAXV) freq[x]++; // constraints guarantee this
         }
-        
-        // Sort the squares to enable two‑pointer search for a² + b² = c²
-        sort(sq.begin(), sq.end());
-        
-        // For each element considered as c², try to find a² and b²
-        for (int i = n - 1; i >= 2; --i) {
-            int left = 0;
-            int right = i - 1;
-            while (left < right) {
-                long long sum = sq[left] + sq[right];
-                if (sum == sq[i]) {
-                    return true; // found a valid Pythagorean triplet
-                } else if (sum < sq[i]) {
-                    ++left; // increase sum by moving left pointer right
-                } else {
-                    --right; // decrease sum by moving right pointer left
+        // Pre‑compute squares to avoid repeated multiplication
+        int sq[MAXV + 1];
+        for (int i = 0; i <= MAXV; ++i) sq[i] = i * i;
+        // Try every possible c (the hypotenuse)
+        for (int c = 1; c <= MAXV; ++c) {
+            if (freq[c] == 0) continue;
+            int c2 = sq[c];
+            // For each a <= c, compute b^2 = c^2 - a^2
+            for (int a = 1; a <= c; ++a) {
+                if (freq[a] == 0) continue;
+                int a2 = sq[a];
+                int b2 = c2 - a2;
+                if (b2 <= 0) continue;
+                int b = (int)std::sqrt(b2);
+                if (b > MAXV) continue;
+                if (b * b != b2) continue; // b must be integer
+                if (freq[b] == 0) continue;
+                // Ensure three distinct indices
+                // Count how many of a, b, c are the same value
+                int same = 0;
+                if (a == b) same++;
+                if (a == c) same++;
+                if (b == c) same++;
+                // Need at least (same+1) occurrences of that value
+                if (same == 0) {
+                    return true;
+                } else if (same == 1 && freq[a] > 1) {
+                    return true;
+                } else if (same == 2 && freq[a] > 2) {
+                    return true;
                 }
             }
         }
-        return false; // no triplet satisfies a² + b² = c²
+        return false;
     }
 };
 
