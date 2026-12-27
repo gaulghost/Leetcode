@@ -7,7 +7,6 @@
 # - In the END block, iterate over columns first, then rows, constructing each transposed line.
 # Time Complexity: O(N * M) where N = number of rows, M = number of columns.
 # Space Complexity: O(N * M) to hold the transposed data in memory.
-# The implementation meets the optimal complexity for this problem; any solution must read all N×M entries.
 
 # Testing this
 
@@ -31,6 +30,8 @@ END {
     }
 }
 ' file.txt
+
+# workign correctly without intervention
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
