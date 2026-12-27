@@ -1,3 +1,8 @@
+// Time Complexity: O(MAXV^2) ≈ O(10^6) due to the double loop over possible c and a values (MAXV = 1000).  
+// Space Complexity: O(MAXV) for the frequency and square arrays.  
+// This meets the constraints (arr size up to 1e5, values ≤ 1000).  
+// The approach is efficient for the given limits; an alternative O(n^2 log n) method using sorting exists but is slower for large n.  
+
 class Solution {
 public:
     bool pythagoreanTriplet(vector<int>& arr) {
